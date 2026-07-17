@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore ScytheFootswitch.sln
+
+      - name: Build
+        run: dotnet build ScytheFootswitch.sln -c Release --no-restore
+
+      - name: Run protocol tests
+        run: dotnet run --project tests/Footswitch.Core.Tests -c Release --no-build
+
+      - name: Publish GUI
+        run: >
+          dotnet publish src/Footswitch.Gui
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:DebugType=None
+          -o artifacts/gui
+
+      - name: Publish CLI
+        run: >
+          dotnet publish src/Footswitch.Cli
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:DebugType=None
+          -o artifacts/cli
+
+      - name: Upload Windows applications
+        uses: actions/upload-artifact@v4
+        with:
+          name: scythe-footswitch-win-x64
+          path: artifacts/
+          if-no-files-found: error

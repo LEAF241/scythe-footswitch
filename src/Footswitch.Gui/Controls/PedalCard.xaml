@@ -1,0 +1,167 @@
+<UserControl x:Class="ScytheFootswitch.Gui.Controls.PedalCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="430"
+             d:DesignWidth="460">
+    <Border Style="{StaticResource CardStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Width="42"
+                        Height="42"
+                        Background="{StaticResource AccentDarkBrush}"
+                        CornerRadius="12">
+                    <TextBlock HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               Foreground="{StaticResource AccentBrush}"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Text="{Binding PedalNumber}" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="13,0,10,0">
+                    <TextBlock Foreground="{StaticResource TextBrush}"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Text="{Binding SideName}" />
+                    <TextBlock Margin="0,3,0,0"
+                               Foreground="{StaticResource MutedTextBrush}"
+                               FontSize="12"
+                               Text="{Binding Description}" />
+                </StackPanel>
+                <Border Grid.Column="2"
+                        Padding="9,5"
+                        VerticalAlignment="Top"
+                        Background="{StaticResource SurfaceRaisedBrush}"
+                        CornerRadius="8">
+                    <TextBlock FontSize="11"
+                               Foreground="{StaticResource AccentBrush}"
+                               Text="{Binding StateLabel}" />
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    Margin="0,20,0,18"
+                    Padding="4"
+                    Background="#0D1728"
+                    CornerRadius="11">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <RadioButton Grid.Column="0"
+                                 GroupName="{Binding PedalNumber, StringFormat=Mode{0}}"
+                                 IsChecked="{Binding IsKeyboard}"
+                                 Style="{StaticResource ModeRadioStyle}"
+                                 Content="⌨  キーボード" />
+                    <RadioButton Grid.Column="1"
+                                 GroupName="{Binding PedalNumber, StringFormat=Mode{0}}"
+                                 IsChecked="{Binding IsMouse}"
+                                 Style="{StaticResource ModeRadioStyle}"
+                                 Content="●  マウス" />
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="2">
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsKeyboard}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="割り当てるキー" />
+                    <ComboBox ItemsSource="{Binding KeyOptions}"
+                              SelectedItem="{Binding SelectedKey, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Margin="0,18,0,7"
+                               Style="{StaticResource FieldLabelStyle}"
+                               Text="修飾キー（任意）" />
+                    <UniformGrid Columns="4">
+                        <ToggleButton Margin="0,0,6,0"
+                                      IsChecked="{Binding Ctrl}"
+                                      Style="{StaticResource ModifierToggleStyle}"
+                                      Content="Ctrl" />
+                        <ToggleButton Margin="2,0,4,0"
+                                      IsChecked="{Binding Shift}"
+                                      Style="{StaticResource ModifierToggleStyle}"
+                                      Content="Shift" />
+                        <ToggleButton Margin="4,0,2,0"
+                                      IsChecked="{Binding Alt}"
+                                      Style="{StaticResource ModifierToggleStyle}"
+                                      Content="Alt" />
+                        <ToggleButton Margin="6,0,0,0"
+                                      IsChecked="{Binding Win}"
+                                      Style="{StaticResource ModifierToggleStyle}"
+                                      Content="Win" />
+                    </UniformGrid>
+                </StackPanel>
+
+                <StackPanel>
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMouse}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="クリック動作" />
+                    <ComboBox ItemsSource="{Binding MouseOptions}"
+                              DisplayMemberPath="Label"
+                              SelectedItem="{Binding SelectedMouse, UpdateSourceTrigger=PropertyChanged}" />
+                    <Border Margin="0,18,0,0"
+                            Padding="13"
+                            Background="#0D1728"
+                            CornerRadius="10">
+                        <TextBlock Foreground="{StaticResource MutedTextBrush}"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   Text="左・右・中央・ダブルクリックから選択できます。" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="3"
+                    Margin="0,20,0,0"
+                    Padding="12,10"
+                    Background="#0D1728"
+                    CornerRadius="10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Foreground="{StaticResource MutedTextBrush}"
+                               FontSize="11"
+                               Text="現在" />
+                    <TextBlock Grid.Column="1"
+                               Margin="12,0,0,0"
+                               HorizontalAlignment="Right"
+                               Foreground="{StaticResource TextBrush}"
+                               FontWeight="SemiBold"
+                               Text="{Binding CurrentDisplay}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

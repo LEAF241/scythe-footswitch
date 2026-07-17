@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>ScytheFootswitch.Core</RootNamespace>
+    <AssemblyName>ScytheFootswitch.Core</AssemblyName>
+    <Description>HID transport and protocol library for the first-generation Scythe USB Foot Switch.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Footswitch.Core.Tests" />
+  </ItemGroup>
+</Project>

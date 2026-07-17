@@ -1,0 +1,156 @@
+<Window x:Class="ScytheFootswitch.Gui.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ScytheFootswitch.Gui.Controls"
+        Title="Scythe Foot Switch"
+        Width="1060"
+        Height="760"
+        MinWidth="900"
+        MinHeight="680"
+        Background="{StaticResource BackgroundBrush}"
+        Icon="{StaticResource AppIcon}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="26">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Margin="2,0,2,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Border Width="56"
+                    Height="56"
+                    Background="{StaticResource AccentDarkBrush}"
+                    CornerRadius="16">
+                <Viewbox Width="30" Height="30">
+                    <Canvas Width="32" Height="32">
+                        <Path Fill="{StaticResource AccentBrush}"
+                              Data="M7,5 L25,5 C27,5 28,7 27,9 L23,24 C22.5,26 21,27 19,27 L9,27 C7,27 6,25 6.5,23 L10,10 L7,10 C5,10 4,8 5,6.5 C5.5,5.5 6,5 7,5 Z M11,20 L21,20 L22,16 L12,16 Z" />
+                    </Canvas>
+                </Viewbox>
+            </Border>
+            <StackPanel Grid.Column="1" Margin="15,0,0,0" VerticalAlignment="Center">
+                <TextBlock FontSize="26"
+                           FontWeight="SemiBold"
+                           Foreground="{StaticResource TextBrush}"
+                           Text="Scythe Foot Switch" />
+                <TextBlock Margin="0,4,0,0"
+                           FontSize="13"
+                           Foreground="{StaticResource MutedTextBrush}"
+                           Text="Windows 11 Configuration Utility" />
+            </StackPanel>
+            <Border Grid.Column="2"
+                    Padding="11,6"
+                    VerticalAlignment="Center"
+                    Background="{StaticResource SurfaceRaisedBrush}"
+                    BorderBrush="{StaticResource StrokeBrush}"
+                    BorderThickness="1"
+                    CornerRadius="9">
+                <TextBlock Foreground="{StaticResource MutedTextBrush}"
+                           FontSize="12"
+                           Text="v1.0.0" />
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1"
+                Margin="0,0,0,18"
+                Padding="17,14"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource StrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Ellipse Width="10"
+                         Height="10"
+                         Margin="2,0,13,0"
+                         VerticalAlignment="Center">
+                    <Ellipse.Fill>
+                        <SolidColorBrush Color="{Binding StatusColor}" />
+                    </Ellipse.Fill>
+                </Ellipse>
+                <StackPanel Grid.Column="1">
+                    <TextBlock Foreground="{StaticResource TextBrush}"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Text="{Binding ConnectionTitle}" />
+                    <TextBlock Margin="0,3,0,0"
+                               Foreground="{StaticResource MutedTextBrush}"
+                               FontSize="11"
+                               Text="{Binding DeviceDetails}" />
+                </StackPanel>
+                <Button Grid.Column="2"
+                        Click="RefreshButton_Click"
+                        IsEnabled="{Binding CanRefresh}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Content="↻  再読出し" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <controls:PedalCard Grid.Column="0"
+                                DataContext="{Binding LeftPedal}"
+                                IsEnabled="{Binding DataContext.CanInteract, RelativeSource={RelativeSource AncestorType=Window}}" />
+            <controls:PedalCard Grid.Column="2"
+                                DataContext="{Binding RightPedal}"
+                                IsEnabled="{Binding DataContext.CanInteract, RelativeSource={RelativeSource AncestorType=Window}}" />
+        </Grid>
+
+        <Border Grid.Row="3"
+                Margin="0,18,0,0"
+                Padding="18,14"
+                Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource StrokeBrush}"
+                BorderThickness="1"
+                CornerRadius="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Foreground="{StaticResource TextBrush}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Text="{Binding StatusMessage}" />
+                    <TextBlock Margin="0,4,15,0"
+                               Foreground="{StaticResource MutedTextBrush}"
+                               FontSize="10"
+                               TextTrimming="CharacterEllipsis"
+                               Text="{Binding LastBackupPath}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Margin="0,0,8,0"
+                            Click="RestoreButton_Click"
+                            IsEnabled="{Binding CanInteract}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="復元" />
+                    <Button Margin="0,0,8,0"
+                            Click="BackupButton_Click"
+                            IsEnabled="{Binding CanInteract}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Content="バックアップ" />
+                    <Button Click="ApplyButton_Click"
+                            IsEnabled="{Binding CanInteract}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Content="設定を書き込む" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

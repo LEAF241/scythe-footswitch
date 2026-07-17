@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a reproducible problem with the GUI, CLI, or device protocol.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach backup JSON files or complete machine-specific HID paths.
+        Test read-only commands before reproducing a write problem.
+  - type: input
+    id: version
+    attributes:
+      label: Application version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - GUI
+        - CLI
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware ID
+      description: VID/PID only. The supported device is VID_0426&PID_3011.
+      placeholder: VID_0426&PID_3011
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current assignments
+      description: Paste the non-sensitive output of `footswitchctl read`.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
